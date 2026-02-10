@@ -2,6 +2,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useAppStore, AppStoreProvider } from './store';
 import { api } from './api';
+import { Analytics } from '@vercel/analytics/react';
 
 import Header from './Header';
 import Footer from './Footer';
@@ -293,6 +294,7 @@ const App: React.FC = () => {
     return (
         <AppStoreProvider>
             <AppContent />
+            <Analytics />
         </AppStoreProvider>
     );
 };
