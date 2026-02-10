@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎓%3C/text%3E%3C/svg%3E" />
+    
+    <!-- Google Fonts for Noto Sans Bengali -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Config for Custom Fonts -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              'noto-bengali': ['"Noto Sans Bengali"', 'sans-serif'],
+              'solaiman-lipi': ['SolaimanLipi', '"Noto Sans Bengali"', 'sans-serif'],
+            }
+          }
+        }
+      }
+    </script>
+    
+    <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/"
+  }
+}
+</script>
+
+    <!-- Custom styles for prose and other elements -->
+    <style type="text/tailwindcss">
+        @layer base {
+            /* In a real project, we would use @font-face for SolaimanLipi. Here we ensure a graceful fallback. */
+            .font-solaiman-lipi {
+                font-family: 'SolaimanLipi', "Noto Sans Bengali", sans-serif;
+            }
+        }
+        /* Custom styling for markdown content to match the dark theme */
+        .prose {
+            @apply text-gray-300;
+        }
+        .prose h1, .prose h2, .prose h3, .prose h4, .prose strong {
+            @apply text-white;
+        }
+        .prose a {
+            @apply text-amber-400 hover:text-amber-500;
+        }
+        .prose blockquote {
+            @apply border-l-4 border-gray-600 pl-4 text-gray-400;
+        }
+        .prose code {
+            @apply bg-gray-700 text-amber-400 rounded px-1 py-0.5 text-sm;
+        }
+    </style>
+
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gray-900 text-gray-300 font-noto-bengali">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
